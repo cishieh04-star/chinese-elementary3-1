@@ -2036,6 +2036,17 @@ const meat=`<path d="M-8,-6 q8,-10 16,0 q-8,8 -16,0Z" fill="#e57373" stroke="#b7
 const grape=`<g>${[[0,0],[-8,10],[8,10],[0,20],[-8,-10],[8,-10],[0,-20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#7b1fa2"/>`).join('')}</g>`;
 const vine=`<rect width="400" height="250" fill="url(#msSky)"/><rect y="200" width="400" height="50" fill="#9ccc65"/><path d="M40,60 H360" stroke="#6d4c41" stroke-width="8"/>${[100,200,300].map(x=>P(x,100,1,grape)).join('')}`;
 const tree=`<rect width="400" height="250" fill="url(#msSky)"/><rect y="200" width="400" height="50" fill="#9ccc65"/>${P(280,230,2,G.tree())}`;
+const PIC={'狐':G.emo(["#fff3e0", "#ffe0b2"],[["🦊", 200, 110, 110, "ms-hop", "狐狸"]],"狐狸"),
+ '兄':G.emo(["#e3f2fd", "#bbdefb"],[["🦊", 140, 115, 100, "ms-hop", "哥哥"], ["🦊", 270, 130, 70, "ms-hop", "弟弟", 0.4]],"兄弟"),
+ '密':G.emo(["#e8f5e9", "#c8e6c9"],[["🤫", 180, 110, 100, "ms-pulse"], ["🌳", 310, 120, 80, "ms-sway"]],"說祕密"),
+ '踢':G.emo(["#c8e6c9", "#81c784"],[["🦵", 150, 120, 80, "ms-shake"], ["⚽", 270, 90, 60, "ms-fly"]],"踢球"),
+ '泥':G.emo(["#ede7f6", "#d1c4e9"],[["🐷", 180, 120, 90, "ms-hop"], ["🟤", 290, 160, 50, "ms-pulse", "泥巴"]],"全身都是泥"),
+ '棄':G.emo(["#fffde7", "#fff59d"],[["🙅", 190, 110, 100, "ms-shake"], ["🍇", 300, 60, 40, "ms-bob"]],"放棄"),
+ '酸':G.emo(["#e0f7fa", "#b2ebf2"],[["🍇", 140, 110, 90, "ms-bob", "葡萄"], ["😖", 280, 110, 80, "ms-shake"]],"酸葡萄"),
+ '鴉':G.emo(["#e3f2fd", "#bbdefb"],[["🐦", 200, 110, 110, "ms-bob", "烏鴉"], ["🌳", 320, 130, 60, "ms-sway"]],"烏鴉"),
+ '塊':G.emo(["#e3f2fd", "#bbdefb"],[["🍖", 200, 110, 110, "ms-pulse", "肉塊"]],"一塊肉"),
+ '計':G.emo(["#e8f5e9", "#c8e6c9"],[["🦊", 150, 120, 90, "ms-bob"], ["💡", 270, 70, 60, "ms-pulse"]],"想出妙計"),
+ '壯':G.emo(["#fce4ec", "#f8bbd0"],[["💪", 200, 110, 110, "ms-pulse"]],"強壯")};
 return {id:'3-10',
 chapters:[
 {name:'第一章　課文〈狐狸的故事〉',short:'課文',intro:'兩隻狐狸兄弟，坐在樹下說祕密。牠們的祕密是兩個好好笑的故事！這首詩讀起來還會「押韻」喔，仔細聽！',pages:[
@@ -2058,17 +2069,17 @@ chapters:[
  B.quiz({q:'「酸葡萄」是什麼意思？',opts:['得不到，就說它不好','葡萄真的很酸','喜歡吃酸的'],a:0,ex:'吃不到葡萄，就說葡萄酸，安慰自己。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'狐',z:'ㄏㄨˊ',bu:'犬',n:8,how:'狐狸的狐。',w:['狐狸'],s:'大小狐狸兩兄弟。',pic:tree+P(200,226,1.3,fox())}),
- B.char({c:'兄',z:'ㄒㄩㄥ',bu:'儿',n:5,how:'兄弟的兄。',w:['兄弟'],s:'狐狸兩兄弟。',pic:tree+P(150,226,1.2,fox())+P(250,226,.9,fox(1,'#ffa726'))}),
- B.char({c:'密',z:'ㄇㄧˋ',bu:'宀',n:11,how:'祕密的密。',w:['祕密'],s:'坐在樹下說祕密。',pic:tree}),
- B.char({c:'踢',z:'ㄊㄧ',bu:'足',n:15,how:'高飛踢的踢。',w:['踢球'],s:'跳哇！加上高飛踢。',pic:vine+P(200,226,1.3,fox())}),
- B.char({c:'泥',z:'ㄋㄧˊ',bu:'水',n:8,how:'泥巴的泥。',w:['泥土','泥巴'],s:'全身滿滿都是泥。',pic:vine+P(200,226,1.3,fox(1,'#8d6e63'))}),
- B.char({c:'棄',z:'ㄑㄧˋ',bu:'木',n:12,how:'放棄的棄。',w:['放棄'],s:'沒法只好就放棄。',pic:vine}),
- B.char({c:'酸',z:'ㄙㄨㄢ',bu:'酉',n:14,how:'酸葡萄的酸。',w:['酸甜'],s:'酸葡萄哇！酸葡萄！',pic:vine}),
- B.char({c:'鴉',z:'ㄧㄚ',bu:'鳥',n:15,how:'烏鴉的鴉。',w:['烏鴉'],s:'見了烏鴉心歡喜。',pic:tree+P(280,110,1.4,crow())}),
- B.char({c:'塊',z:'ㄎㄨㄞˋ',bu:'土',n:13,how:'肉塊的塊。',w:['肉塊','一塊'],s:'肉塊就在牠嘴裡。',pic:tree+P(280,110,1.4,crow()+P(30,-26,1,meat))}),
- B.char({c:'計',z:'ㄐㄧˋ',bu:'言',n:9,how:'妙計的計。',w:['妙計','計畫'],s:'左思右想找妙計。',pic:tree+P(200,226,1.2,fox(1,'#ffa726'))}),
- B.char({c:'壯',z:'ㄓㄨㄤˋ',bu:'士',n:7,how:'強壯的壯。',w:['強壯'],s:'您真強壯又美麗。',pic:tree+P(280,110,1.4,crow())}),
+ B.char({c:'狐',z:'ㄏㄨˊ',bu:'犬',n:8,how:'狐狸的狐。',w:['狐狸'],s:'大小狐狸兩兄弟。',pic:PIC['狐']}),
+ B.char({c:'兄',z:'ㄒㄩㄥ',bu:'儿',n:5,how:'兄弟的兄。',w:['兄弟'],s:'狐狸兩兄弟。',pic:PIC['兄']}),
+ B.char({c:'密',z:'ㄇㄧˋ',bu:'宀',n:11,how:'祕密的密。',w:['祕密'],s:'坐在樹下說祕密。',pic:PIC['密']}),
+ B.char({c:'踢',z:'ㄊㄧ',bu:'足',n:15,how:'高飛踢的踢。',w:['踢球'],s:'跳哇！加上高飛踢。',pic:PIC['踢']}),
+ B.char({c:'泥',z:'ㄋㄧˊ',bu:'水',n:8,how:'泥巴的泥。',w:['泥土','泥巴'],s:'全身滿滿都是泥。',pic:PIC['泥']}),
+ B.char({c:'棄',z:'ㄑㄧˋ',bu:'木',n:12,how:'放棄的棄。',w:['放棄'],s:'沒法只好就放棄。',pic:PIC['棄']}),
+ B.char({c:'酸',z:'ㄙㄨㄢ',bu:'酉',n:14,how:'酸葡萄的酸。',w:['酸甜'],s:'酸葡萄哇！酸葡萄！',pic:PIC['酸']}),
+ B.char({c:'鴉',z:'ㄧㄚ',bu:'鳥',n:15,how:'烏鴉的鴉。',w:['烏鴉'],s:'見了烏鴉心歡喜。',pic:PIC['鴉']}),
+ B.char({c:'塊',z:'ㄎㄨㄞˋ',bu:'土',n:13,how:'肉塊的塊。',w:['肉塊','一塊'],s:'肉塊就在牠嘴裡。',pic:PIC['塊']}),
+ B.char({c:'計',z:'ㄐㄧˋ',bu:'言',n:9,how:'妙計的計。',w:['妙計','計畫'],s:'左思右想找妙計。',pic:PIC['計']}),
+ B.char({c:'壯',z:'ㄓㄨㄤˋ',bu:'士',n:7,how:'強壯的壯。',w:['強壯'],s:'您真強壯又美麗。',pic:PIC['壯']}),
  B.quiz({q:'小挑戰：「犭＋里」是哪一個字？',big:'犭＋里',opts:['狸','理','童'],a:0,ex:'反犬旁加上里，就是狐狸的狸。'}),
 ]},
 {name:'第三章　修辭教室：押韻和誇飾',short:'修辭',intro:'為什麼這首詩讀起來像在唱歌？秘密就是「押韻」！',pages:[
@@ -2226,8 +2237,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
